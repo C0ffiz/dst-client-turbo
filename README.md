@@ -2,11 +2,11 @@
 
 A client mod for *Don't Starve Together* that makes your own game faster. **Only you install it**, and it works on any server. In all 11 languages of the game.
 
-In development, not on the Steam Workshop yet. The companion of [DST Server Turbo](https://github.com/C0ffiz/dst-server-turbo), whose [roadmap](https://github.com/C0ffiz/dst-server-turbo/blob/main/ROADMAP.md) covers both.
+On the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867550758) as Client Optimizer. The companion of [DST Server Turbo](https://github.com/C0ffiz/dst-server-turbo), whose [roadmap](https://github.com/C0ffiz/dst-server-turbo/blob/main/ROADMAP.md) covers both.
 
 ## Install
 
-1. The mod: until it is on the Workshop, copy this folder to the game's `mods` folder as `dst-client-turbo` and turn it on in Mods.
+1. The mod: [subscribe on the Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867550758) and turn it on in Mods.
 2. The accelerated engine, optional, for the FPS limit and smooth animation. On Windows, with the game closed, run this in PowerShell:
 
 ```powershell
