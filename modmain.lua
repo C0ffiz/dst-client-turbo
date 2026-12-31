@@ -1,6 +1,7 @@
 -- Mod de cliente: roda desde o menu, em qualquer servidor, e só mexe no jogo de quem instalou.
 --   scripts/client_turbo/guia.lua        o que já se sabe sobre onde estão os arquivos (sem nada do jogo; testado fora dele)
 --   scripts/client_turbo/arquivos.lua    liga o guia às procuras do jogo
+--   scripts/client_turbo/fatias.lua      a janela continua respondendo enquanto o jogo carrega
 --   scripts/client_turbo/cronometro.lua  quanto demora cada parte de um carregamento
 --   scripts/client_turbo/desempenho.lua  FPS, animação e atualizações por segundo; peso.lua: o que cada mod pesa, e as travadas
 --   scripts/client_turbo/resposta.lua    o personagem começa a se mexer logo que se aperta a tecla
@@ -37,6 +38,12 @@ seguro(ritmo.ligar, desempenho.motor)
 
 -- Os marcos. O primeiro prefab, com os arquivos comuns, vem logo depois do último mod; o segundo é dos eventos; do terceiro em
 -- diante são os do mundo ou do menu.
+local fatias = G.require("client_turbo/fatias")
+fatias.ligado = function() return ligado end
+seguro(fatias.preparar)
+local ler = G.LoadPrefabFile
+G.LoadPrefabFile = function(...) fatias.respirar() return ler(...) end
+
 local carregar, vez, nosso = G.LoadPrefabFile, 0, nil
 nosso = function(...)
     vez = vez + 1
@@ -87,7 +94,7 @@ end)
 
 AddComponentPostInit("colourcube", function(_, mundo) seguro(menu.preparar, mundo) end) -- o mundo está nascendo
 local resposta = G.require("client_turbo/resposta")
-resposta.ligado = function() return desempenho.opcoes.resposta end
+resposta.quanto = function() return desempenho.opcoes.resposta end
 AddClassPostConstruct("widgets/controls", function(controles)
     seguro(menu.entrar, controles)
     seguro(resposta.entrar, controles.owner)

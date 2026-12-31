@@ -4,17 +4,18 @@
 local json = require("json")
 
 local GUARDADO = "client_turbo"
-local D = { opcoes = { carregar = true, resposta = true } } -- fps e suave só existem depois que a pessoa escolhe: até lá vale o que o motor faz
+local D = { opcoes = { carregar = true, resposta = 100 } } -- fps e suave só existem depois que a pessoa escolhe: até lá vale o que o motor faz
 
 D.FPS = { 60, -1, 75, 90, 120, 144, 165, 240, 0 } -- -1 = o do monitor (VSync); 0 = sem limite
 D.SUAVE = { "auto", "on", "off" }
 D.REDE = { 15, 30, 60 }
+D.RESPOSTA = { 0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 } -- % da espera do jogo que é cortada
 
 TheSim:GetPersistentString(GUARDADO, function(ok, texto)
     local certo, t = pcall(json.decode, ok and texto or "")
     if not certo or type(t) ~= "table" then return end
     if type(t.carregar) == "boolean" then D.opcoes.carregar = t.carregar end
-    if type(t.resposta) == "boolean" then D.opcoes.resposta = t.resposta end
+    if table.contains(D.RESPOSTA, t.resposta) then D.opcoes.resposta = t.resposta end
     if table.contains(D.FPS, t.fps) then D.opcoes.fps = t.fps end
     if table.contains(D.SUAVE, t.suave) then D.opcoes.suave = t.suave end
 end)

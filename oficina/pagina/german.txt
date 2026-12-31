@@ -5,8 +5,9 @@ Client-Optimierer
 [h1]Was er macht[/h1]
 [list]
 [*][b]Schnelleres Laden[/b]: Das Spiel fragt jede Mod jedes Mal, wo jede Datei liegt. Diese Mod merkt sich die Antworten. Auf dem PC des Autors, mit 35 Client-Mods, dauert der Weg vom Menü in eine Welt 17 statt 27 Sekunden, mit der Figur in den Höhlen 25 statt 43 und zurück ins Menü 11 statt 21. Je mehr Mods du nutzt, desto größer der Gewinn.
+[*][b]Das Fenster hängt beim Laden nicht mehr[/b]: Das Spiel liest die Welt in einem Zug, und Windows schreibt „Keine Rückmeldung“. Hier geht das Lesen in Stücken, passend zu deinem PC, ohne länger zu dauern. Auf dem PC des Autors sank der längste Stillstand von 24 auf 5 Sekunden beim Betreten einer Welt aus dem Menü und von 9 auf 5 von einer Welt zur anderen. Der Spielstart bleibt, wie er war.
 [*][b]Schnellere Reaktion[/b]: Deine Figur bewegt sich, sobald du die Taste drückst. Bis zur ersten sichtbaren Bewegung beim Gehen vergehen in der eigenen Welt 4 statt 41 ms und auf einem Server mit 46 ms Ping 7 statt 57. Lauftempo, Angriffe und Arbeit bleiben gleich.
-[*][b]Kamera[/b]: Sie kann immer bei deiner Figur bleiben, statt sie einzuholen, und sich mit 50 % bis 400 % des Spieltempos drehen, oder sofort.
+[*][b]Kamera[/b]: Sie kann immer bei deiner Figur bleiben, statt sie einzuholen, und sich bis zu 5-mal so schnell wie im Spiel drehen, oder sofort.
 [*][b]Welt und Bildschirm[/b]: 29 Dinge zum Abschalten oder Ändern, einzeln oder mit vier Voreinstellungen: Schnee, Regen, schwankende Bäume, Farben der geistigen Gesundheit, Rahmen am Bildrand, wie hell die Nacht aussieht.
 [*][b]Was bremst[/b]: wie viel Zeit jede deiner Mods gerade braucht, und die letzten Hänger.
 [*][b]Mods[/b]: Schalte deine Client-Mods während des Spiels ein und aus und komm an dieselbe Stelle zurück, ohne das Menü.

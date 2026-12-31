@@ -5,8 +5,9 @@ Optymalizator klienta
 [h1]Co robi[/h1]
 [list]
 [*][b]Szybsze wczytywanie[/b]: gra za każdym razem pyta każdy mod, gdzie jest każdy plik. Ten mod pamięta odpowiedzi. Na komputerze autora, z 35 modami klienta, przejście z menu do świata skróciło się z 27 do 17 sekund, z 43 do 25 z postacią w jaskiniach, a powrót do menu z 21 do 11. Im więcej modów, tym większy zysk.
+[*][b]Okno nie zawiesza się podczas wczytywania[/b]: gra czyta świat za jednym razem, a Windows pisze „Nie odpowiada”. Tutaj czytanie idzie po kawałku, na miarę twojego komputera, i nie trwa dłużej. Na komputerze autora najdłuższy zastój spadł z 24 do 5 sekund przy wejściu do świata z menu i z 9 do 5 między światami. Uruchamianie gry pozostaje bez zmian.
 [*][b]Szybsza reakcja[/b]: postać rusza się, gdy tylko naciśniesz klawisz. Do pierwszego widocznego ruchu przy chodzeniu mija 4 zamiast 41 ms we własnym świecie i 7 zamiast 57 na serwerze z pingiem 46 ms. Prędkość chodzenia, ataki i praca się nie zmieniają.
-[*][b]Kamera[/b]: może być zawsze przy postaci, zamiast ją doganiać, i obracać się z prędkością od 50% do 400% tej z gry albo od razu.
+[*][b]Kamera[/b]: może być zawsze przy postaci, zamiast ją doganiać, i obracać się do 5 razy szybciej niż w grze albo od razu.
 [*][b]Świat i Ekran[/b]: 29 rzeczy do wyłączenia lub zmiany, pojedynczo albo jednym z czterech zestawów: śnieg, deszcz, kołyszące się drzewa, kolory poczytalności, ramki na ekranie, jasność nocy.
 [*][b]Co obciąża[/b]: ile czasu zabiera teraz każdy z twoich modów, i ostatnie zacięcia.
 [*][b]Mody[/b]: włączaj i wyłączaj swoje mody klienta w trakcie gry i wracaj w to samo miejsce, bez menu.

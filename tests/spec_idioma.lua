@@ -72,7 +72,7 @@ T.test("cada idioma tem os mesmos textos do inglês", function()
         for k, v in pairs(en) do
             T.ok(t[k] ~= nil, c .. " sem " .. k)
             if type(v) == "string" then
-                local function trocas(s) local r = {} for x in s:gsub("%%%%", ""):gmatch("%%%a") do r[#r + 1] = x end return table.concat(r) end
+                local function trocas(s) local r = {} for x in s:gsub("%%%%", ""):gmatch("%%[a-z]") do r[#r + 1] = x end return table.concat(r) end
                 T.eq(trocas(t[k]), trocas(v))
             end
         end

@@ -186,7 +186,7 @@ T.test("resposta mais rápida: o comando vale no mesmo quadro, e a animação co
     local pc = { handler = {}, locomotor = {}, IsEnabled = function() return true end, IsBusy = function(self) return self.ocupado end, DoDirectWalking = function(_, dt) T.eq(dt, 0) andou = andou + 1 end }
     local p = { sg = { currentstate = {}, HandleEvents = function() eventos = eventos + 1 end }, components = { playercontroller = pc }, HasTag = function() return false end,
         ListenForEvent = function(_, e, f) T.eq(e, "newstate") ouve = f end, StartWallUpdatingComponent = function(_, c) corpo = c end, StopWallUpdatingComponent = function() error("parou") end,
-        AnimState = { IsCurrentAnimation = function(_, n) return n == atual end, GetCurrentAnimationFrame = function() return quadro end, SetFrame = function(_, q) quadro = q end } }
+        AnimState = { IsCurrentAnimation = function(_, n) return n == atual end, GetCurrentAnimationFrame = function() return quadro end, SetFrame = function(_, q) quadro = q end, SetTime = function(_, t) quadro = t / FRAMES end } }
     R.entrar(p)
     -- as animações
     local mestre = TheWorld.ismastersim
@@ -208,12 +208,33 @@ T.test("resposta mais rápida: o comando vale no mesmo quadro, e a animação co
     valor = {} T.eq(q(), "3 3", "soltou")
     pc.ocupado = true valor[CONTROL_MOVE_UP] = 1 T.eq(q(), "3 3", "no meio de uma ação")
     pc.ocupado = false T.eq(q(), "4 4", "a ação soltou") T.eq(q(), "4 4")
+    -- a opção: na página Tela, embaixo do giro, de Desligado a 100%
     H.menu.abrir()
     H.passar()
-    H.linha("Resposta mais rápida").giro:Prev()
-    T.eq(H.guardado("client_turbo").resposta, false)
-    valor = {} T.eq(q(), "4 4", "desligada") T.eq(comecar("run_pre", "run_start"), 0)
-    H.linha("Resposta mais rápida").giro:Next()
+    local function tem() for _, l in ipairs(H.tela().linhas) do if l.nome ~= nil and l.nome:GetString():find("Resposta mais", 1, true) then return true end end end
+    T.ok(not tem(), "repetida em Meu PC")
+    H.aba(3)
+    local giro = H.linha("Resposta mais rápida").giro
+    local nomes = {}
+    for _, o in ipairs(giro.options) do nomes[#nomes + 1] = o.text end
+    T.eq(table.concat(nomes, " "), "Desligado 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%")
+    T.eq(giro:GetSelectedData(), 100)
+    H.linha("Resposta mais rápida"):SetFocus()
+    shot("30-tela-resposta")
+    for _ = 1, 5 do giro:Prev() end
+    T.eq(H.guardado("client_turbo").resposta, 50)
+    -- 50%: metade dos quadros parados, e metade da espera do próximo ciclo (17 ms)
+    TheWorld.ismastersim = false
+    T.eq(comecar("run_pre", "run_start"), 1) T.eq(comecar("chop_pre", "chop_start"), 1.5)
+    TheWorld.ismastersim = mestre
+    valor = {} T.eq(q(), "4 4", "soltou, 10 ms") T.eq(q(), "5 5", "20 ms") T.eq(q(), "5 5")
+    pc.ocupado = true valor[CONTROL_MOVE_UP] = 1 for _ = 1, 9 do q() end
+    pc.ocupado = false T.eq(q(), "5 5", "a espera conta de quando a ação solta") T.eq(q(), "6 6")
+    for _ = 1, 5 do giro:Prev() end
+    T.eq(H.guardado("client_turbo").resposta, 0)
+    valor = {} T.eq(q(), "6 6", "desligada") T.eq(comecar("run_pre", "run_start"), 0)
+    for _ = 1, 10 do giro:Next() end
+    T.eq(H.guardado("client_turbo").resposta, 100)
     H.tela():Fechar()
     TheInput.GetAnalogControlValue = ver
 end)
