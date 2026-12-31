@@ -1,0 +1,25 @@
+Optymalizator klienta
+
+[b]Twoja gra szybciej się wczytuje i wcześniej reaguje na klawisze, na każdym serwerze.[/b] Instalujesz go tylko ty: serwer i inni gracze niczego nie potrzebują.
+
+[h1]Co robi[/h1]
+[list]
+[*][b]Szybsze wczytywanie[/b]: gra za każdym razem pyta każdy mod, gdzie jest każdy plik. Ten mod pamięta odpowiedzi. Na komputerze autora, z 35 modami klienta, przejście z menu do świata skróciło się z 27 do 17 sekund, z 43 do 25 z postacią w jaskiniach, a powrót do menu z 21 do 11. Im więcej modów, tym większy zysk.
+[*][b]Szybsza reakcja[/b]: postać rusza się, gdy tylko naciśniesz klawisz. Do pierwszego widocznego ruchu przy chodzeniu mija 4 zamiast 41 ms we własnym świecie i 7 zamiast 57 na serwerze z pingiem 46 ms. Prędkość chodzenia, ataki i praca się nie zmieniają.
+[*][b]Kamera[/b]: może być zawsze przy postaci, zamiast ją doganiać, i obracać się z prędkością od 50% do 400% tej z gry albo od razu.
+[*][b]Świat i Ekran[/b]: 29 rzeczy do wyłączenia lub zmiany, pojedynczo albo jednym z czterech zestawów: śnieg, deszcz, kołyszące się drzewa, kolory poczytalności, ramki na ekranie, jasność nocy.
+[*][b]Co obciąża[/b]: ile czasu zabiera teraz każdy z twoich modów, i ostatnie zacięcia.
+[*][b]Mody[/b]: włączaj i wyłączaj swoje mody klienta w trakcie gry i wracaj w to samo miejsce, bez menu.
+[/list]
+Wszystko otwiera ikona w menu głównym i w grze albo [b]/turbo[/b] na czacie.
+
+[h1]Szybszy silnik (opcjonalny)[/h1]
+Limit FPS i płynna animacja wymagają osobnego programu, StarveJIT, darmowego i otwartego, bo mod nie może instalować programów. Strona Mój PC pokazuje, czy działa, i otwiera [url=https://github.com/C0ffiz/dst-client-turbo#install]instrukcję[/url] po angielsku. Jest dla Windows, nie jest związany z Klei i nie ma gwarancji. Cała reszta działa bez niego.
+
+[h1]Warto wiedzieć[/h1]
+[list]
+[*]Na serwerze z [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545]Optymalizatorem serwera[/url] jest jedno menu z oboma.
+[*]Nic nie jest nigdzie wysyłane: ustawienia i pomiary zostają na twoim komputerze.
+[*]We wszystkich językach gry.
+[*]Kod źródłowy jest na [url=https://github.com/C0ffiz/dst-client-turbo]GitHubie[/url].
+[/list]

@@ -1,0 +1,25 @@
+Client Optimizer
+
+[b]Makes your own game load faster and answer your keys sooner, on any server.[/b] Only you install it: the server and the other players do not need anything.
+
+[h1]What it does[/h1]
+[list]
+[*][b]Faster loading[/b]: the game asks every mod where each of its files is, every time. This mod remembers the answers. On the author's PC, with 35 client mods, going from the menu to a world went from 27 to 17 seconds, from 43 to 25 with the character in the caves, and from 21 to 11 back to the menu. The more mods you use, the bigger the gain.
+[*][b]Faster response[/b]: your character starts moving as soon as you press the key. Until the first visible movement, walking went from 41 to 4 ms in one's own world and from 57 to 7 on a server with 46 ms of ping. Walking speed, attacks and work stay the same.
+[*][b]Camera[/b]: it can stay right with your character instead of catching up, and turn from 50% to 400% of the game's speed, or at once.
+[*][b]World and Screen[/b]: 29 things to turn off or change, one by one or with four presets: snow, rain, swaying trees, sanity colors, screen frames, how bright the night looks.
+[*][b]What weighs[/b]: how much time each of your mods is taking right now, and the latest freezes.
+[*][b]Mods[/b]: turn your client mods on and off during the game and come back to the same place, without the menu.
+[/list]
+Everything opens with the icon in the main menu and in the game, or with [b]/turbo[/b] in the chat.
+
+[h1]Accelerated engine (optional)[/h1]
+The FPS limit and smooth animation need a separate program, StarveJIT, free and open source, because a mod cannot install programs. The My PC page shows whether it is on and opens the [url=https://github.com/C0ffiz/dst-client-turbo#install]instructions[/url]. It is for Windows, is not affiliated with Klei and comes with no warranty. Everything else works without it.
+
+[h1]Good to know[/h1]
+[list]
+[*]On a server with [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545]Server Optimizer[/url] there is a single menu, with both.
+[*]Nothing is sent anywhere: choices and measurements stay on your PC.
+[*]Available in all the languages of the game.
+[*]The source code is on [url=https://github.com/C0ffiz/dst-client-turbo]GitHub[/url].
+[/list]

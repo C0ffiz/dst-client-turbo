@@ -37,6 +37,34 @@ T.test("tudo cabe, com e sem o motor", function()
     end
 end)
 
+-- as imagens da página da Oficina, com nomes de mods inventados
+T.test("vitrine", function()
+    local P, M, lingua = H.T.peso, require("client_turbo/painel/mods"), LOC.GetLocaleCode() or "en"
+    require("client_turbo/cronometro").anterior = function() return 17.2 end
+    local nomes = { "Client Optimizer", "Map Notes", "Pretty Lanterns", "Quiet Rain", "Season Clock Plus", "Snowy Letters", "Tidy Backpack", "Tiny Compass", "Warm Campfires" }
+    M.lista = function() local r = {} for i, n in ipairs(nomes) do r[i] = { nome = "m" .. i, titulo = n, versao = "1." .. i, autor = "Someone", rodando = i ~= 4 and i ~= 6 } end return r end
+    M.ligado = function(m) return m.rodando ~= (m.titulo == "Tiny Compass") end
+    M.mudou = function(m) return M.ligado(m) ~= m.rodando end
+    local lista, recentes = P.lista, P.recentes
+    P.lista = function() return { { nome = "Pretty Lanterns", ms = 41.8 }, { nome = "Tidy Backpack", ms = 17.2 }, { nome = "Season Clock Plus", ms = 6.4 }, { nome = "Map Notes", ms = 3.1 }, { nome = "Quiet Rain", ms = 1.2 } } end
+    P.recentes = function() return 2, .4, 9 end
+    H.motor("inteiro")
+    H.estado.target_fps = 144
+    H.no_mundo()
+    H.menu.fps = 144
+    H.menu.abrir()
+    H.passar()
+    for i = 1, 4 do
+        H.aba(i)
+        H.passar(i == 1 and 1.1 or .1)
+        H.menu.fps = 144
+        if H.tela().Quadros ~= nil then H.tela():Quadros() end
+        shot("vitrine-cliente-" .. lingua .. "-" .. i)
+    end
+    H.tela():Fechar()
+    P.lista, P.recentes = lista, recentes
+end)
+
 T.test("cada idioma tem os mesmos textos do inglês", function()
     local en = require("client_turbo/textos/en")
     for _, c in ipairs({ "pt", "es", "fr", "de", "it", "pl", "ru", "ko", "zh", "zht" }) do

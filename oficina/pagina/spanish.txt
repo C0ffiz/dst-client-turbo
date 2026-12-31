@@ -1,0 +1,25 @@
+Optimizador del cliente
+
+[b]Hace que tu juego cargue más rápido y responda antes a las teclas, en cualquier servidor.[/b] Solo lo instalas tú: el servidor y los demás jugadores no necesitan nada.
+
+[h1]Qué hace[/h1]
+[list]
+[*][b]Carga más rápida[/b]: el juego pregunta a cada mod dónde está cada archivo, todas las veces. Este mod recuerda las respuestas. En el PC del autor, con 35 mods de cliente, ir del menú a un mundo pasó de 27 a 17 segundos, de 43 a 25 con el personaje en las cuevas, y de 21 a 11 al volver al menú. Cuantos más mods usas, mayor es la mejora.
+[*][b]Respuesta más rápida[/b]: tu personaje empieza a moverse en cuanto pulsas la tecla. Hasta el primer movimiento visible, andar pasó de 41 a 4 ms en el propio mundo y de 57 a 7 en un servidor con 46 ms de ping. La velocidad al andar, los ataques y el trabajo siguen igual.
+[*][b]Cámara[/b]: puede ir siempre con tu personaje en vez de alcanzarlo después, y girar del 50% al 400% de la velocidad del juego, o de golpe.
+[*][b]Mundo y Pantalla[/b]: 29 cosas para apagar o cambiar, una por una o con cuatro ajustes predefinidos: nieve, lluvia, árboles que se mecen, colores de la cordura, marcos en la pantalla, lo oscura que se ve la noche.
+[*][b]Qué pesa[/b]: cuánto tiempo ocupa cada uno de tus mods ahora mismo, y los últimos parones.
+[*][b]Mods[/b]: activa y desactiva tus mods de cliente durante la partida y vuelve al mismo sitio, sin pasar por el menú.
+[/list]
+Todo se abre con el icono, en el menú principal y en el juego, o con [b]/turbo[/b] en el chat.
+
+[h1]Motor acelerado (opcional)[/h1]
+El límite de FPS y la animación suave necesitan un programa aparte, StarveJIT, gratuito y de código abierto, porque un mod no puede instalar programas. La página Mi PC muestra si está activo y abre las [url=https://github.com/C0ffiz/dst-client-turbo#install]instrucciones[/url], en inglés. Es para Windows, no está afiliado a Klei y viene sin garantía. Todo lo demás funciona sin él.
+
+[h1]Conviene saber[/h1]
+[list]
+[*]En un servidor con [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545]Optimizador del servidor[/url] aparece un solo menú, con los dos.
+[*]No se envía nada a nadie: las opciones y las medidas se quedan en tu PC.
+[*]En todos los idiomas del juego.
+[*]El código está en [url=https://github.com/C0ffiz/dst-client-turbo]GitHub[/url].
+[/list]

@@ -58,6 +58,8 @@ def monitor(cor, fundo):
 
 def main():
     monitor(CORES["puxado"], True).resize((128, 128), Image.Resampling.LANCZOS).save(AQUI / "modicon.png")
+    (AQUI.parent / "oficina").mkdir(exist_ok=True)
+    monitor(CORES["puxado"], True).resize((512, 512), Image.Resampling.LANCZOS).save(AQUI.parent / "oficina/capa.png", optimize=True)
     folha = Image.new("RGBA", (256, 256), (0, 0, 0, 0))
     xml = ['<Atlas><Texture filename="client_turbo.tex" /><Elements>']
     for i, (nome, cor) in enumerate(CORES.items()):
