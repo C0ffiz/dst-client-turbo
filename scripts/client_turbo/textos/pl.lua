@@ -14,6 +14,8 @@ return {
     suave = "Płynna animacja",
     suave_dica = "Uzupełnia klatki między kolejnymi krokami gry. Automatycznie: tylko powyżej 60 FPS.",
     suave_opcoes = { "Automatycznie", "Wł.", "Wył." },
+    resposta = "Szybsza reakcja",
+    resposta_dica = "Postać rusza się, gdy tylko naciśniesz: bez czekania na następny cykl gry i bez nieruchomych klatek na początku każdej animacji. Prędkość wszystkiego się nie zmienia.",
     carregar = "Szybsze wczytywanie",
     carregar_dica = "Pamięta, gdzie są pliki gry, zamiast pytać od nowa każdy mod. Działa od następnego wczytywania.",
     rede = "Wysyłanie w moich światach",

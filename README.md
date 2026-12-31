@@ -19,15 +19,32 @@ It is the same engine and the same installer as the server mod's. After a game u
 
 Click the icon, in the main menu or in the game, or write `/turbo` in the chat.
 
-- **My PC**: whether the engine is on, FPS limit, smooth animation, faster loading, updates per second in the worlds you open, what each of your mods weighs right now, and the latest freezes.
-- **World** and **Screen**: 28 things to turn off or change, one by one or with four presets: snow, rain, swaying trees, sanity colors, how bright the night looks, how the camera turns.
+- **My PC**: whether the engine is on, FPS limit, smooth animation, faster response, faster loading, updates per second in the worlds you open, what each of your mods weighs right now, and the latest freezes.
+- **World** and **Screen**: 29 things to turn off or change, one by one or with four presets: snow, rain, swaying trees, sanity colors, how bright the night looks, how fast the camera turns, and whether it stays right on your character instead of catching up.
 - **Mods**: turn your client mods on and off during the game, and come back to the same place without the menu.
 
-Lists also scroll at the same speed at any FPS. The game moves them a fixed part per frame: 0.30 s at 30 FPS, 0.15 at 60 and 0.08 at 120 for 90% of the way. Now it is always about 0.15.
+Lists also scroll at the same speed at any FPS. The game moves them a fixed part per frame: 0.30 s at 30 FPS, 0.15 at 60 and 0.08 at 120 for 90% of the way. Now it is always about 0.15. The same goes for the snow of the main menu in winter, which fell twice as fast at 120 FPS.
 
 On a server that has DST Server Turbo there is a single menu, the server's, with the "My PC" page in it. The choices both have in common are saved in one place. With version 1.4.0 or older of it, there are two icons.
 
 Nothing is sent anywhere. The choices, the loading times and the freezes stay in `client_save`, on your PC.
+
+## Faster response
+
+How long from the key to the first visible movement, in milliseconds, average of 4 to 8 times:
+
+| | Game | With "Faster response" |
+| --- | ---: | ---: |
+| Your own world: walk | 41 | 4 |
+| Your own world: pick up | 40 | 5 |
+| Your own world: turn around | 19 | 5 |
+| Server at 46 ms: walk | 57 | 7 |
+| Server at 46 ms: pick up, attack | 50 | 6 |
+| Server at 46 ms: turn around | 19 | 8 |
+
+Two things take that time. The game only looks at the movement keys 30 times per second; here they count in the frame they change, also when an action lets go of the character with the key already down. And most animations start with 2 or 3 frames that look just like standing still; they are skipped, on your screen only.
+
+The speed of walking, attacking and working stays the same, and the time an action holds the character (200 ms to pick something up) belongs to the game. When your PC is the server, animations whose end decides something, such as chopping or eating, are left alone. On a server, it needs the game's lag compensation, which is on by default.
 
 ## Faster loading
 
@@ -67,7 +84,8 @@ While the "My PC" page is open, the tasks, components and widgets that come from
 | `scripts/client_turbo/cronometro.lua` | how long each part of a loading takes |
 | `scripts/client_turbo/desempenho.lua` | FPS limit, smooth animation and updates per second |
 | `scripts/client_turbo/peso.lua` | what each mod weighs, and the freezes |
-| `scripts/client_turbo/rolagem.lua` | lists that scroll at the same speed at any FPS |
+| `scripts/client_turbo/resposta.lua` | faster response: the movement keys, and the still frames of the animations |
+| `scripts/client_turbo/ritmo.lua` | lists and the menu's snow at the same speed at any FPS |
 | `scripts/client_turbo/menu.lua`, `meu_pc.lua` | the icon and the menu, and the "My PC" page |
 | `scripts/client_turbo/painel/` | the screen, the graphics and the reconnection: copies from DST Server Turbo, made by `ferramentas/copiar.py`. Change them there |
 | `scripts/client_turbo/textos/` | the texts, written by `ferramentas/textos.py`, which has all the languages side by side |

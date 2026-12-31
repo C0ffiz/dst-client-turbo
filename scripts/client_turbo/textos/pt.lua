@@ -14,6 +14,8 @@ return {
     suave = "Animação suave",
     suave_dica = "Completa os quadros entre um passo do jogo e o seguinte. Automática: só acima de 60 FPS.",
     suave_opcoes = { "Automática", "Ligada", "Desligada" },
+    resposta = "Resposta mais rápida",
+    resposta_dica = "O personagem começa a se mexer assim que você aperta: sem esperar o próximo ciclo do jogo e sem os quadros parados do começo de cada animação. A velocidade de tudo continua igual.",
     carregar = "Carregar mais rápido",
     carregar_dica = "Lembra onde estão os arquivos do jogo, em vez de perguntar de novo a cada mod. Vale a partir do próximo carregamento.",
     rede = "Envios nos meus mundos",

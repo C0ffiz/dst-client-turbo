@@ -14,6 +14,8 @@ return {
     suave = "Weiche Animation",
     suave_dica = "Füllt die Bilder zwischen zwei Schritten des Spiels. Automatisch: nur über 60 FPS.",
     suave_opcoes = { "Automatisch", "An", "Aus" },
+    resposta = "Schnellere Reaktion",
+    resposta_dica = "Die Figur bewegt sich, sobald du drückst: ohne auf den nächsten Takt des Spiels zu warten und ohne die stillen Bilder am Anfang jeder Animation. Das Tempo bleibt überall gleich.",
     carregar = "Schneller laden",
     carregar_dica = "Merkt sich, wo die Spieldateien liegen, statt jeden Mod erneut zu fragen. Gilt ab dem nächsten Laden.",
     rede = "Updates in meinen Welten",

@@ -167,7 +167,7 @@ T.test("as listas andam na mesma velocidade em qualquer FPS", function()
         end
         return chegou, l.current_scroll_pos
     end
-    for arquivo in pairs(require("client_turbo/rolagem").listas) do
+    for arquivo in pairs(require("client_turbo/ritmo").listas) do
         H.motor("inteiro")
         local certo = rolar(arquivo, 60, 8)
         for _, fps in ipairs({ 20, 30, 75, 120, 144, 240 }) do
@@ -178,6 +178,72 @@ T.test("as listas andam na mesma velocidade em qualquer FPS", function()
         H.motor("metade") -- outro programa cuida do FPS: acima de 60 não mexemos
         T.ok(rolar(arquivo, 240, 8) < certo / 2, arquivo .. " mexeu onde não devia")
     end
+    H.motor("inteiro")
+end)
+
+T.test("resposta mais rápida: o comando vale no mesmo quadro, e a animação começa onde há movimento", function()
+    local R, atual, quadro, ouve, corpo, andou, eventos = require("client_turbo/resposta"), "run_pre", 0, nil, nil, 0, 0
+    local pc = { handler = {}, locomotor = {}, IsEnabled = function() return true end, IsBusy = function(self) return self.ocupado end, DoDirectWalking = function(_, dt) T.eq(dt, 0) andou = andou + 1 end }
+    local p = { sg = { currentstate = {}, HandleEvents = function() eventos = eventos + 1 end }, components = { playercontroller = pc }, HasTag = function() return false end,
+        ListenForEvent = function(_, e, f) T.eq(e, "newstate") ouve = f end, StartWallUpdatingComponent = function(_, c) corpo = c end, StopWallUpdatingComponent = function() error("parou") end,
+        AnimState = { IsCurrentAnimation = function(_, n) return n == atual end, GetCurrentAnimationFrame = function() return quadro end, SetFrame = function(_, q) quadro = q end } }
+    R.entrar(p)
+    -- as animações
+    local mestre = TheWorld.ismastersim
+    local function comecar(anim, estado, de) atual, quadro = anim, de or 0 ouve(p, { statename = estado }) return quadro end
+    TheWorld.ismastersim = false
+    T.eq(comecar("run_pre", "run_start"), 2) T.eq(comecar("chop_pre", "chop_start"), 3) T.eq(comecar("idle_loop", "idle"), 0)
+    T.eq(comecar("run_pre", "run_start", 1), 1, "já tinha começado")
+    TheWorld.ismastersim = true -- este PC é o servidor: só o que não muda o jogo
+    T.eq(comecar("pickup", "doshortaction"), 2) T.eq(comecar("atk_pre", "attack"), 2)
+    for _, x in ipairs({ { "chop_pre", "chop_start" }, { "pickaxe_pre", "mine_start" }, { "eat_pre", "eat" }, { "atk_pre", "gnaw" } }) do T.eq(comecar(x[1], x[2]), 0, x[2]) end
+    TheWorld.ismastersim = mestre
+    -- as teclas
+    local valor, ver = {}, TheInput.GetAnalogControlValue
+    TheInput.GetAnalogControlValue = function(_, c) return valor[c] or 0 end
+    local function q() corpo:OnWallUpdate(.01) return andou .. " " .. eventos end
+    T.eq(q(), "0 0") T.eq(q(), "0 0")
+    valor[CONTROL_MOVE_LEFT] = 1 T.eq(q(), "1 1", "apertou") T.eq(q(), "1 1", "segurando: é com o jogo")
+    valor[CONTROL_MOVE_UP] = 1 T.eq(q(), "2 2", "virou")
+    valor = {} T.eq(q(), "3 3", "soltou")
+    pc.ocupado = true valor[CONTROL_MOVE_UP] = 1 T.eq(q(), "3 3", "no meio de uma ação")
+    pc.ocupado = false T.eq(q(), "4 4", "a ação soltou") T.eq(q(), "4 4")
+    H.menu.abrir()
+    H.passar()
+    H.linha("Resposta mais rápida").giro:Prev()
+    T.eq(H.guardado("client_turbo").resposta, false)
+    valor = {} T.eq(q(), "4 4", "desligada") T.eq(comecar("run_pre", "run_start"), 0)
+    H.linha("Resposta mais rápida").giro:Next()
+    H.tela():Fechar()
+    TheInput.GetAnalogControlValue = ver
+end)
+
+T.test("a neve do menu cai na mesma velocidade em qualquer FPS", function()
+    local TEMPLATES = require("widgets/templates")
+    local function nevar(fps, qual)
+        H.motor(qual or "inteiro")
+        local n = TEMPLATES.Snowfall(-700, 1, 5, 20) -- nasce um por quadro, a 60
+        require("client_turbo/ritmo").neve(n)
+        n:OnUpdate(1 / 60 + .0001)
+        local f = next(n.children)
+        T.ok(f ~= nil, "não nevou")
+        f.speed, f.rotspeed = 1.5, .8
+        local y, vivo = f:GetPosition().y, 0
+        for _ = 1, fps do f:OnUpdate(1 / fps) end -- um segundo
+        for _ = 1, fps do n:OnUpdate(1 / fps) end
+        for _ in pairs(n.children) do vivo = vivo + 1 end
+        local r = { y - f:GetPosition().y, f.rot, vivo }
+        T.eq(f.speed .. " " .. f.rotspeed, "1.5 0.8", "mudou o floco")
+        n:Kill()
+        return r
+    end
+    for _, fps in ipairs({ 30, 60, 120, 240 }) do
+        local r = nevar(fps)
+        T.ok(math.abs(r[1] - 90) < .01, fps .. ": caiu " .. r[1])
+        T.ok(math.abs(r[2] - 48) < .01, fps .. ": girou " .. r[2])
+        T.ok(math.abs(r[3] - 61) <= 2, fps .. ": nasceram " .. r[3])
+    end
+    T.ok(nevar(240, "metade")[1] > 300, "mexeu onde não devia")
     H.motor("inteiro")
 end)
 

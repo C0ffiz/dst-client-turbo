@@ -14,6 +14,8 @@ return {
     suave = "Smooth animation",
     suave_dica = "Fills in the frames between one step of the game and the next. Automatic: only above 60 FPS.",
     suave_opcoes = { "Automatic", "On", "Off" },
+    resposta = "Faster response",
+    resposta_dica = "Your character starts moving as soon as you press: no waiting for the game's next step, and no still frames at the start of each animation. The speed of everything stays the same.",
     carregar = "Faster loading",
     carregar_dica = "Remembers where the game's files are instead of asking every mod again. Applies from the next loading on.",
     rede = "Updates in my worlds",

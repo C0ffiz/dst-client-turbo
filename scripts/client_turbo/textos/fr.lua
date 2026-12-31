@@ -14,6 +14,8 @@ return {
     suave = "Animation fluide",
     suave_dica = "Comble les images entre un pas du jeu et le suivant. Automatique : seulement au-dessus de 60 FPS.",
     suave_opcoes = { "Automatique", "Activée", "Désactivée" },
+    resposta = "Réponse plus rapide",
+    resposta_dica = "Le personnage bouge dès que vous appuyez : sans attendre le prochain cycle du jeu ni les images fixes au début de chaque animation. La vitesse de tout reste la même.",
     carregar = "Chargement rapide",
     carregar_dica = "Se souvient de l'emplacement des fichiers du jeu au lieu de redemander à chaque mod. Vaut dès le prochain chargement.",
     rede = "Envois dans mes mondes",

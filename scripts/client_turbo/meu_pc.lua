@@ -57,7 +57,10 @@ function M.montar(tela)
     local pode = D.pode_fps()
     linha(L.limite, pode and L.limite_dica or sem, opcoes(D.FPS, nome_fps), D.fps() or 60, function(v) D.mudar_fps(v) end, pode)
     pode = D.pode_suave()
-    linha(L.suave, pode and L.suave_dica or sem, opcoes(D.SUAVE, L.suave_opcoes), D.suave() or "auto", function(v) D.mudar_suave(v) end, pode)
+    if motor ~= "nada" then -- sem o motor, o lugar é do botão que ensina a instalar
+        linha(L.suave, pode and L.suave_dica or sem, opcoes(D.SUAVE, L.suave_opcoes), D.suave() or "auto", function(v) D.mudar_suave(v) end, pode)
+    end
+    linha(L.resposta, L.resposta_dica, X.sim_nao(T.ligado, T.desligado), D.opcoes.resposta, function(v) D.mudar_resposta(v) end)
     linha(L.carregar, L.carregar_dica, X.sim_nao(T.ligado, T.desligado), D.opcoes.carregar, function(v) D.mudar_carregar(v) end)
     linha(L.rede, L.rede_dica, opcoes(D.REDE, tostring), D.rede(), function(v) D.mudar_rede(v) end)
     if meu then -- no menu do servidor, estas duas estão em "Para mim"

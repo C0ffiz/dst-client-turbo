@@ -3,7 +3,8 @@
 --   scripts/client_turbo/arquivos.lua    liga o guia às procuras do jogo
 --   scripts/client_turbo/cronometro.lua  quanto demora cada parte de um carregamento
 --   scripts/client_turbo/desempenho.lua  FPS, animação e atualizações por segundo; peso.lua: o que cada mod pesa, e as travadas
---   scripts/client_turbo/rolagem.lua     as listas andam na mesma velocidade em qualquer FPS
+--   scripts/client_turbo/resposta.lua    o personagem começa a se mexer logo que se aperta a tecla
+--   scripts/client_turbo/ritmo.lua       o que o jogo anda por quadro fica na mesma velocidade em qualquer FPS
 --   scripts/client_turbo/menu.lua        o ícone e o menu; meu_pc.lua: a página "Meu PC"
 --   scripts/client_turbo/painel/         a tela e os gráficos, copiados do dst-server-turbo por ferramentas/copiar.py
 -- Um erro nosso vira uma linha no registro; o jogo segue do jeito normal.
@@ -27,7 +28,8 @@ G.rawset(G, "CLIENT_TURBO", { versao = modinfo.version, arquivos = arquivos, cro
 cronometro.versao, cronometro.ligado = modinfo.version, ligado
 seguro(cronometro.comecar)
 seguro(peso.ligar)
-seguro(G.require("client_turbo/rolagem").ligar, desempenho.motor)
+local ritmo = G.require("client_turbo/ritmo")
+seguro(ritmo.ligar, desempenho.motor)
 
 ------------------------------------------------------------------
 -- carregamento
@@ -84,8 +86,17 @@ end)
 ------------------------------------------------------------------
 
 AddComponentPostInit("colourcube", function(_, mundo) seguro(menu.preparar, mundo) end) -- o mundo está nascendo
-AddClassPostConstruct("widgets/controls", function(controles) seguro(menu.entrar, controles) end)
-AddClassPostConstruct("screens/redux/multiplayermainscreen", function(tela) seguro(menu.no_menu, tela) end)
+local resposta = G.require("client_turbo/resposta")
+resposta.ligado = function() return desempenho.opcoes.resposta end
+AddClassPostConstruct("widgets/controls", function(controles)
+    seguro(menu.entrar, controles)
+    seguro(resposta.entrar, controles.owner)
+end)
+AddClassPostConstruct("screens/redux/multiplayermainscreen", function(tela)
+    seguro(menu.no_menu, tela)
+    seguro(ritmo.neve, tela.snowfall)
+    seguro(ritmo.neve, tela.banner_snowfall)
+end)
 AddUserCommand("turbo", {
     prettyname = function() return menu.titulo end,
     desc = function() return menu.comando end,

@@ -14,6 +14,8 @@ return {
     suave = "Animazione fluida",
     suave_dica = "Completa i fotogrammi tra un passo del gioco e il successivo. Automatica: solo sopra i 60 FPS.",
     suave_opcoes = { "Automatica", "Attiva", "Disattiva" },
+    resposta = "Risposta più rapida",
+    resposta_dica = "Il personaggio si muove appena premi: senza aspettare il ciclo successivo del gioco né i fotogrammi fermi all'inizio di ogni animazione. La velocità di tutto resta uguale.",
     carregar = "Caricamento rapido",
     carregar_dica = "Ricorda dove sono i file del gioco invece di chiederlo di nuovo a ogni mod. Vale dal prossimo caricamento.",
     rede = "Invii nei miei mondi",
