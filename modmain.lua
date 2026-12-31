@@ -2,9 +2,14 @@
 --   scripts/client_turbo/guia.lua        o que já se sabe sobre onde estão os arquivos (sem nada do jogo; testado fora dele)
 --   scripts/client_turbo/arquivos.lua    liga o guia às procuras do jogo
 --   scripts/client_turbo/cronometro.lua  quanto demora cada parte de um carregamento
+--   scripts/client_turbo/desempenho.lua  FPS, animação e atualizações por segundo; peso.lua: o que cada mod pesa, e as travadas
+--   scripts/client_turbo/menu.lua        o ícone e o menu; meu_pc.lua: a página "Meu PC"
+--   scripts/client_turbo/painel/         a tela e os gráficos, copiados do dst-server-turbo por ferramentas/copiar.py
 -- Um erro nosso vira uma linha no registro; o jogo segue do jeito normal.
 local G = GLOBAL
 if G.TheNet:IsDedicated() or G.rawget(G, "CLIENT_TURBO") ~= nil then return end
+
+Assets = { Asset("ATLAS", "images/client_turbo.xml"), Asset("IMAGE", "images/client_turbo.tex") }
 
 local function escrever(s) print("[Turbo] " .. s) end
 local function seguro(f, ...)
@@ -14,13 +19,20 @@ local function seguro(f, ...)
 end
 
 local arquivos, cronometro = G.require("client_turbo/arquivos"), G.require("client_turbo/cronometro")
-local ligado = GetModConfigData("ARQUIVOS") ~= false
-G.rawset(G, "CLIENT_TURBO", { arquivos = arquivos, cronometro = cronometro })
+local desempenho, peso, menu = G.require("client_turbo/desempenho"), G.require("client_turbo/peso"), G.require("client_turbo/menu")
+local ligado = desempenho.opcoes.carregar
+-- pagina é o que o dst-server-turbo põe no menu dele
+G.rawset(G, "CLIENT_TURBO", { versao = modinfo.version, arquivos = arquivos, cronometro = cronometro, desempenho = desempenho, peso = peso, menu = menu, pagina = menu.meu_pc() })
 cronometro.versao, cronometro.ligado = modinfo.version, ligado
 seguro(cronometro.comecar)
+seguro(peso.ligar)
 
--- Os marcos do carregamento. O primeiro prefab, com os arquivos comuns, vem logo depois do último mod; o segundo é dos
--- eventos; do terceiro em diante são os do mundo ou do menu.
+------------------------------------------------------------------
+-- carregamento
+------------------------------------------------------------------
+
+-- Os marcos. O primeiro prefab, com os arquivos comuns, vem logo depois do último mod; o segundo é dos eventos; do terceiro em
+-- diante são os do mundo ou do menu.
 local carregar, vez, nosso = G.LoadPrefabFile, 0, nil
 nosso = function(...)
     vez = vez + 1
@@ -52,6 +64,7 @@ AddGamePostInit(function()
         seguro(arquivos.terminar)
         escrever(seguro(arquivos.resumo) or "?")
     end
+    seguro(desempenho.aplicar)
     local tarefa
     tarefa = G.staticScheduler:ExecutePeriodic(.1, function()
         local tela = G.TheFrontEnd ~= nil and G.TheFrontEnd:GetActiveScreen() or nil
@@ -63,3 +76,22 @@ AddGamePostInit(function()
         end
     end)
 end)
+
+------------------------------------------------------------------
+-- menu
+------------------------------------------------------------------
+
+AddComponentPostInit("colourcube", function(_, mundo) seguro(menu.preparar, mundo) end) -- o mundo está nascendo
+AddClassPostConstruct("widgets/controls", function(controles) seguro(menu.entrar, controles) end)
+AddClassPostConstruct("screens/redux/multiplayermainscreen", function(tela) seguro(menu.no_menu, tela) end)
+AddUserCommand("turbo", {
+    prettyname = function() return menu.titulo end,
+    desc = function() return menu.comando end,
+    permission = G.COMMAND_PERMISSION.USER,
+    slash = true,
+    usermenu = false,
+    servermenu = false,
+    params = {},
+    vote = false,
+    localfn = function() seguro(menu.abrir) end,
+})

@@ -63,4 +63,7 @@ function C.chegar()
     return ("%s > %s: %.1f s (%s)"):format(t.de, t.para, t.total, table.concat(s, ", "))
 end
 
+-- quantos segundos levou o último carregamento; nil se ainda não houve nenhum
+function C.anterior() return C.ultimo ~= nil and C.ultimo.total or nil end
+
 return C

@@ -9,7 +9,7 @@ local A = { ligado = false, atalhos = 0, atalhos_scripts = 0, perguntas = 0, nov
 
 local TheSim, package, debug = TheSim, package, debug
 local existe, abrir_script
-local g, conhecidos, reais, pastas, lista, cedo, herdada, caminhos
+local g, conhecidos, reais, pastas, lista, cedo, herdada, caminhos, quantas
 local scripts = {} -- os que o jogo procurou em todos os mods e achou no dele
 
 local function pasta_data(p) return TheSim:GetFileModificationTime(p) end
@@ -75,7 +75,7 @@ end
 
 -- nil = não sei, procure do jeito normal
 local function responder(nome, procurar, primeiro)
-    if primeiro or not conhecidos[nome] or em_pasta_real(nome) then return nil end
+    if primeiro or not conhecidos[nome] or #package.assetpath ~= quantas or em_pasta_real(nome) then return nil end -- na tela de criar mundo, o jogo põe mais uma pasta
     A.atalhos = A.atalhos + 1
     return Guia.caminho(nome)
 end
@@ -151,7 +151,7 @@ function A.comecar()
     local n = 0
     for nome in pairs(lista) do cedo[nome] = true n = n + 1 end
     herdada = n > HERDADA
-    caminhos = conferir_caminhos()
+    caminhos, quantas = conferir_caminhos(), #package.assetpath
     conhecidos, reais, A.perguntas = Guia.conferir(g, pastas, existe, pasta_data)
     trocar_procuras()
     A.ligado = true
