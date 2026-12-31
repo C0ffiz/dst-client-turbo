@@ -6,7 +6,7 @@ Client Optimizer
 [list]
 [*][b]Faster loading[/b]: the game asks every mod where each of its files is, every time. This mod remembers the answers. On the author's PC, with 35 client mods, going from the menu to a world went from 27 to 17 seconds, from 43 to 25 with the character in the caves, and from 21 to 11 back to the menu. The more mods you use, the bigger the gain.
 [*][b]The window does not hang while loading[/b]: the game reads the world in one go, and Windows writes "Not Responding". Here the reading goes in pieces, sized to what your PC can take, without taking longer. On the author's PC, the longest stop went from 24 to 5 seconds when entering a world from the menu, and from 9 to 5 from one world to another. Starting the game stays as it was.
-[*][b]Faster response[/b]: your character starts moving as soon as you press the key. Until the first visible movement, walking went from 41 to 4 ms in one's own world and from 57 to 7 on a server with 46 ms of ping. Walking speed, attacks and work stay the same.
+[*][b]Faster response[/b]: your character starts moving as soon as you press the key. Until the first visible movement, walking went from 41 to 4 ms in one's own world and from 57 to 7 on a server with 46 ms of ping. Walking speed, attacks and work stay the same. It starts off, on the Screen page.
 [*][b]Camera[/b]: it can stay right with your character instead of catching up, and turn up to 5 times faster than the game's, or at once.
 [*][b]World and Screen[/b]: 29 things to turn off or change, one by one or with four presets: snow, rain, swaying trees, sanity colors, screen frames, how bright the night looks.
 [*][b]What weighs[/b]: how much time each of your mods is taking right now, and the latest freezes.

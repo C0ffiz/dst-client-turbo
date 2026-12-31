@@ -187,6 +187,7 @@ T.test("resposta mais rápida: o comando vale no mesmo quadro, e a animação co
     local p = { sg = { currentstate = {}, HandleEvents = function() eventos = eventos + 1 end }, components = { playercontroller = pc }, HasTag = function() return false end,
         ListenForEvent = function(_, e, f) T.eq(e, "newstate") ouve = f end, StartWallUpdatingComponent = function(_, c) corpo = c end, StopWallUpdatingComponent = function() error("parou") end,
         AnimState = { IsCurrentAnimation = function(_, n) return n == atual end, GetCurrentAnimationFrame = function() return quadro end, SetFrame = function(_, q) quadro = q end, SetTime = function(_, t) quadro = t / FRAMES end } }
+    D.mudar_resposta(100)
     R.entrar(p)
     -- as animações
     local mestre = TheWorld.ismastersim
@@ -208,7 +209,8 @@ T.test("resposta mais rápida: o comando vale no mesmo quadro, e a animação co
     valor = {} T.eq(q(), "3 3", "soltou")
     pc.ocupado = true valor[CONTROL_MOVE_UP] = 1 T.eq(q(), "3 3", "no meio de uma ação")
     pc.ocupado = false T.eq(q(), "4 4", "a ação soltou") T.eq(q(), "4 4")
-    -- a opção: na página Tela, embaixo do giro, de Desligado a 100%
+    D.mudar_resposta(0)
+    -- a opção: na página Tela, embaixo do giro, de Desligado, que é como começa, a 100%
     H.menu.abrir()
     H.passar()
     local function tem() for _, l in ipairs(H.tela().linhas) do if l.nome ~= nil and l.nome:GetString():find("Resposta mais", 1, true) then return true end end end
@@ -218,7 +220,8 @@ T.test("resposta mais rápida: o comando vale no mesmo quadro, e a animação co
     local nomes = {}
     for _, o in ipairs(giro.options) do nomes[#nomes + 1] = o.text end
     T.eq(table.concat(nomes, " "), "Desligado 10% 20% 30% 40% 50% 60% 70% 80% 90% 100%")
-    T.eq(giro:GetSelectedData(), 100)
+    T.eq(giro:GetSelectedData(), 0, "não começa como o jogo")
+    for _ = 1, 10 do giro:Next() end
     H.linha("Resposta mais rápida"):SetFocus()
     shot("30-tela-resposta")
     for _ = 1, 5 do giro:Prev() end

@@ -6,7 +6,7 @@ Ottimizzatore del client
 [list]
 [*][b]Caricamento più rapido[/b]: il gioco chiede a ogni mod dove si trova ogni file, ogni volta. Questa mod ricorda le risposte. Sul PC dell'autore, con 35 mod client, andare dal menu a un mondo è passato da 27 a 17 secondi, da 43 a 25 con il personaggio nelle caverne e da 21 a 11 per tornare al menu. Più mod usi, maggiore è il guadagno.
 [*][b]La finestra non si blocca durante il caricamento[/b]: il gioco legge il mondo tutto in una volta, e Windows scrive "Non risponde". Qui la lettura va a pezzi, su misura per il tuo PC, senza durare di più. Sul PC dell'autore, la pausa più lunga è scesa da 24 a 5 secondi entrando in un mondo dal menu, e da 9 a 5 da un mondo all'altro. L'avvio del gioco resta com'era.
-[*][b]Risposta più rapida[/b]: il personaggio si muove appena premi il tasto. Fino al primo movimento visibile, camminare è passato da 41 a 4 ms nel proprio mondo e da 57 a 7 su un server con 46 ms di ping. Velocità, attacchi e lavoro restano uguali.
+[*][b]Risposta più rapida[/b]: il personaggio si muove appena premi il tasto. Fino al primo movimento visibile, camminare è passato da 41 a 4 ms nel proprio mondo e da 57 a 7 su un server con 46 ms di ping. Velocità, attacchi e lavoro restano uguali. All'inizio è disattivata, nella pagina Schermo.
 [*][b]Telecamera[/b]: può restare sempre con il personaggio invece di raggiungerlo dopo, e ruotare fino a 5 volte più veloce che nel gioco, o di colpo.
 [*][b]Mondo e Schermo[/b]: 29 cose da spegnere o cambiare, una per una o con quattro preset: neve, pioggia, alberi che ondeggiano, colori della sanità mentale, cornici sullo schermo, quanto è scura la notte.
 [*][b]Cosa pesa[/b]: quanto tempo prende ogni tua mod in questo momento, e gli ultimi blocchi.

@@ -44,7 +44,7 @@ How long from the key to the first visible movement, in milliseconds, average of
 
 Two things take that time. The game only looks at the movement keys 30 times per second; here they count in the frame they change, also when an action lets go of the character with the key already down. And most animations start with 2 or 3 frames that look just like standing still; they are skipped, on your screen only.
 
-The option goes from off to 100%, in steps of 10%: how much of that wait is cut. The table is at 100%, the default.
+The option goes from off to 100%, in steps of 10%: how much of that wait is cut. It starts off, like everything else on the World and Screen pages, which start as the game is. The table is at 100%.
 
 The speed of walking, attacking and working stays the same, and the time an action holds the character (200 ms to pick something up) belongs to the game. When your PC is the server, animations whose end decides something, such as chopping or eating, are left alone. On a server, it needs the game's lag compensation, which is on by default.
 
