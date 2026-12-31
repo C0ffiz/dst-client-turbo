@@ -3,6 +3,7 @@
 --   scripts/client_turbo/arquivos.lua    liga o guia às procuras do jogo
 --   scripts/client_turbo/cronometro.lua  quanto demora cada parte de um carregamento
 --   scripts/client_turbo/desempenho.lua  FPS, animação e atualizações por segundo; peso.lua: o que cada mod pesa, e as travadas
+--   scripts/client_turbo/rolagem.lua     as listas andam na mesma velocidade em qualquer FPS
 --   scripts/client_turbo/menu.lua        o ícone e o menu; meu_pc.lua: a página "Meu PC"
 --   scripts/client_turbo/painel/         a tela e os gráficos, copiados do dst-server-turbo por ferramentas/copiar.py
 -- Um erro nosso vira uma linha no registro; o jogo segue do jeito normal.
@@ -26,6 +27,7 @@ G.rawset(G, "CLIENT_TURBO", { versao = modinfo.version, arquivos = arquivos, cro
 cronometro.versao, cronometro.ligado = modinfo.version, ligado
 seguro(cronometro.comecar)
 seguro(peso.ligar)
+seguro(G.require("client_turbo/rolagem").ligar, desempenho.motor)
 
 ------------------------------------------------------------------
 -- carregamento

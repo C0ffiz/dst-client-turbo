@@ -17,7 +17,7 @@ return {
     carregar = "Caricamento rapido",
     carregar_dica = "Ricorda dove sono i file del gioco invece di chiederlo di nuovo a ogni mod. Vale dal prossimo caricamento.",
     rede = "Invii nei miei mondi",
-    rede_dica = "Quante volte al secondo un mondo aperto su questo PC invia novità ai giocatori. 15 è il valore del gioco. Di più è più fluido e usa più internet. Vale la prossima volta che apri il mondo.",
+    rede_dica = "Quante volte al secondo un mondo aperto su questo PC invia novità ai giocatori. 15 è il valore del gioco. Di più è più fluido e usa più internet e processore. Vale la prossima volta che apri il mondo.",
     precisa_motor = "Serve il motore accelerato, un programma a parte che una mod non può installare.",
     motor_texto = "Il motore accelerato è un programma a parte, che scarichi e installi tu. È gratuito e open source, non è legato a Klei ed è senza garanzia: lo usi a tuo rischio.\n\nLe istruzioni si aprono nel browser.",
     medidor_dica = "Mostra il tuo ping accanto all'icona. In completo, anche i tuoi FPS.",

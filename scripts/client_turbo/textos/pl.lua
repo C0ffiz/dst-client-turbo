@@ -17,7 +17,7 @@ return {
     carregar = "Szybsze wczytywanie",
     carregar_dica = "Pamięta, gdzie są pliki gry, zamiast pytać od nowa każdy mod. Działa od następnego wczytywania.",
     rede = "Wysyłanie w moich światach",
-    rede_dica = "Ile razy na sekundę świat otwarty na tym komputerze wysyła graczom nowości. 15 to wartość gry. Więcej to płynniej i więcej internetu. Działa, gdy następnym razem otworzysz świat.",
+    rede_dica = "Ile razy na sekundę świat otwarty na tym komputerze wysyła graczom nowości. 15 to wartość gry. Więcej to płynniej, ale więcej internetu i procesora. Działa, gdy następnym razem otworzysz świat.",
     precisa_motor = "Potrzebny jest przyspieszony silnik, osobny program, którego mod nie może zainstalować.",
     motor_texto = "Przyspieszony silnik to osobny program, który pobierasz i instalujesz samodzielnie. Jest darmowy i ma otwarty kod, nie jest powiązany z Klei i nie ma gwarancji: używasz go na własne ryzyko.\n\nInstrukcja otworzy się w przeglądarce.",
     medidor_dica = "Pokazuje twój ping obok ikony. W pełnym także FPS.",

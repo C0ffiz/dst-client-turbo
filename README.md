@@ -23,6 +23,8 @@ Click the icon, in the main menu or in the game, or write `/turbo` in the chat.
 - **World** and **Screen**: 28 things to turn off or change, one by one or with four presets: snow, rain, swaying trees, sanity colors, how bright the night looks, how the camera turns.
 - **Mods**: turn your client mods on and off during the game, and come back to the same place without the menu.
 
+Lists also scroll at the same speed at any FPS. The game moves them a fixed part per frame: 0.30 s at 30 FPS, 0.15 at 60 and 0.08 at 120 for 90% of the way. Now it is always about 0.15.
+
 On a server that has DST Server Turbo there is a single menu, the server's, with the "My PC" page in it. The choices both have in common are saved in one place. With version 1.4.0 or older of it, there are two icons.
 
 Nothing is sent anywhere. The choices, the loading times and the freezes stay in `client_save`, on your PC.
@@ -65,6 +67,7 @@ While the "My PC" page is open, the tasks, components and widgets that come from
 | `scripts/client_turbo/cronometro.lua` | how long each part of a loading takes |
 | `scripts/client_turbo/desempenho.lua` | FPS limit, smooth animation and updates per second |
 | `scripts/client_turbo/peso.lua` | what each mod weighs, and the freezes |
+| `scripts/client_turbo/rolagem.lua` | lists that scroll at the same speed at any FPS |
 | `scripts/client_turbo/menu.lua`, `meu_pc.lua` | the icon and the menu, and the "My PC" page |
 | `scripts/client_turbo/painel/` | the screen, the graphics and the reconnection: copies from DST Server Turbo, made by `ferramentas/copiar.py`. Change them there |
 | `scripts/client_turbo/textos/` | the texts, written by `ferramentas/textos.py`, which has all the languages side by side |

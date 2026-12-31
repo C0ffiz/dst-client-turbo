@@ -17,7 +17,7 @@ return {
     carregar = "Schneller laden",
     carregar_dica = "Merkt sich, wo die Spieldateien liegen, statt jeden Mod erneut zu fragen. Gilt ab dem nächsten Laden.",
     rede = "Updates in meinen Welten",
-    rede_dica = "Wie oft pro Sekunde eine auf diesem PC geöffnete Welt den Spielern Neues schickt. 15 ist der Wert des Spiels. Mehr ist flüssiger und braucht mehr Internet. Gilt, wenn du die Welt das nächste Mal öffnest.",
+    rede_dica = "Wie oft pro Sekunde eine auf diesem PC geöffnete Welt den Spielern Neues schickt. 15 ist der Wert des Spiels. Mehr ist flüssiger und braucht mehr Internet und Prozessor. Gilt, wenn du die Welt das nächste Mal öffnest.",
     precisa_motor = "Dafür braucht es die beschleunigte Engine, ein eigenes Programm, das ein Mod nicht installieren kann.",
     motor_texto = "Die beschleunigte Engine ist ein eigenes Programm, das du selbst herunterlädst und installierst. Sie ist kostenlos und quelloffen, gehört nicht zu Klei und kommt ohne Garantie: Nutzung auf eigene Gefahr.\n\nDie Anleitung öffnet sich im Browser.",
     medidor_dica = "Zeigt deinen Ping neben dem Symbol. Vollständig auch deine FPS.",

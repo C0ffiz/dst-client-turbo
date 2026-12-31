@@ -153,4 +153,32 @@ T.test("o direcional do controle percorre a página", function()
     t:Fechar()
 end)
 
+T.test("as listas andam na mesma velocidade em qualquer FPS", function()
+    local function rolar(arquivo, fps, ate) -- segundos até 90% do caminho, e onde parou
+        local nada = function() end
+        local l = { current_scroll_pos = 0, target_scroll_pos = ate, start_pos = 0, end_pos = 40, scroll_pos_end = 40, RefreshView = nada, RefreshVirtualScrollButtonHints = nada }
+        local tempo, chegou, antes = 0, nil, 0
+        for _ = 1, fps * 2 do
+            require(arquivo).OnUpdate(l, 1 / fps)
+            tempo = tempo + 1 / fps
+            T.ok(l.current_scroll_pos >= antes and l.current_scroll_pos <= ate, "voltou ou passou do ponto")
+            antes = l.current_scroll_pos
+            if chegou == nil and l.current_scroll_pos >= ate * .9 then chegou = tempo end
+        end
+        return chegou, l.current_scroll_pos
+    end
+    for arquivo in pairs(require("client_turbo/rolagem").listas) do
+        H.motor("inteiro")
+        local certo = rolar(arquivo, 60, 8)
+        for _, fps in ipairs({ 20, 30, 75, 120, 144, 240 }) do
+            local t, fim = rolar(arquivo, fps, 8)
+            T.ok(math.abs(t - certo) <= 1 / fps + 1 / 60, ("%s a %d FPS: %.3f s, a 60: %.3f"):format(arquivo, fps, t, certo))
+            T.ok(math.abs(fim - 8) < .05, "não chegou ao fim: " .. fim)
+        end
+        H.motor("metade") -- outro programa cuida do FPS: acima de 60 não mexemos
+        T.ok(rolar(arquivo, 240, 8) < certo / 2, arquivo .. " mexeu onde não devia")
+    end
+    H.motor("inteiro")
+end)
+
 T.test("nenhum erro escondido", H.sem_erros)
