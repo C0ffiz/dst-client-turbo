@@ -104,6 +104,14 @@ AddClassPostConstruct("screens/redux/multiplayermainscreen", function(tela)
     seguro(ritmo.neve, tela.snowfall)
     seguro(ritmo.neve, tela.banner_snowfall)
 end)
+AddClassPostConstruct("screens/redux/launchingserverpopup", function(tela) -- "Lançando servidor": sai ao ligar, ao dar erro e ao cancelar
+    seguro(desempenho.calma, true)
+    local fim = tela.OnDestroy
+    tela.OnDestroy = function(...)
+        seguro(desempenho.calma, false)
+        return fim(...)
+    end
+end)
 AddUserCommand("turbo", {
     prettyname = function() return menu.titulo end,
     desc = function() return menu.comando end,

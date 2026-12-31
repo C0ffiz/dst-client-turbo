@@ -94,6 +94,8 @@ Two parts stay as they were. When the game starts, it checks its files in the ba
 
 "Faster loading" turns this off too.
 
+While a world of yours starts ("Launching server"), the game draws 30 frames per second and gives the processor to the world's programs; your FPS limit comes back right after. Without a limit, it was competing with them. Main menu to a world with caves, on an i3 with 2 cores: 94 s before, 78 s now, 85 s without the mod and the engine. The longest time with the window stopped: 40.6 s without, 4.9 s with.
+
 ## Where to make changes
 
 | File | What it has |

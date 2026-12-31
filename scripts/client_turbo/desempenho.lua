@@ -88,6 +88,19 @@ function D.mudar_rede(v)
     if table.contains(D.REDE, v) then TheSim:SetSetting("network", "tick_rate", tostring(v)) end
 end
 
+-- Enquanto os programas de um mundo daqui ligam, só há uma janela de espera para desenhar. Sem limite de FPS, o jogo disputa o
+-- processador com eles: num i3 de 2 núcleos, ligaram em 60 s, e em 41 s no jogo sem o motor (31/12/2026). Com 30 quadros, sobra para eles.
+local CALMA, antes = 30, nil
+function D.calma(sim)
+    if sim and antes == nil and D.pode_fps() then
+        local v = D.fps()
+        if type(v) == "number" and (v <= 0 or v > CALMA) and motor().set_target_fps(CALMA) == true then antes = v end
+    elseif not sim and antes ~= nil then
+        motor().set_target_fps(antes)
+        antes = nil
+    end
+end
+
 -- As escolhas de antes, a cada recomeço dos scripts.
 function D.aplicar()
     if D.opcoes.fps ~= nil and D.pode_fps() and D.fps() ~= D.opcoes.fps then motor().set_target_fps(D.opcoes.fps) end

@@ -55,6 +55,36 @@ T.test("quem ligou o motor por fora manda mais", function()
     H.estado.fps_env_locked = false
 end)
 
+T.test("enquanto um mundo daqui liga, o FPS cede o processador, e volta quando a espera acaba", function()
+    local Espera = require("screens/redux/launchingserverpopup")
+    H.estado.target_fps = 0
+    local net = getmetatable(TheNet).__index
+    local status, erro = net.GetChildProcessStatus, net.GetChildProcessError
+    net.GetChildProcessStatus, net.GetChildProcessError = function() return 1 end, function() return false end
+    local pronto, falhou = false, false
+    local function abrir() TheFrontEnd:PushScreen(Espera({}, function() pronto = true end, function() falhou = true end)) ENGINE.advance(.2) end
+    abrir()
+    T.eq(H.estado.target_fps, 30, "esperando")
+    net.GetChildProcessStatus = function() return 3 end
+    ENGINE.advance(.2)
+    T.ok(pronto, "o mundo ligou")
+    T.eq(H.estado.target_fps, 0, "voltou ao ligar")
+    net.GetChildProcessStatus = function() return 1 end
+    abrir()
+    net.GetChildProcessError = function() return true end
+    ENGINE.advance(.2)
+    T.ok(falhou and H.estado.target_fps == 0, "voltou no erro")
+    net.GetChildProcessError = function() return false end
+    abrir()
+    TheFrontEnd:GetActiveScreen():OnCancel()
+    T.eq(H.estado.target_fps, 0, "voltou ao cancelar")
+    H.motor("nada")
+    abrir() -- sem o motor não há o que fazer
+    TheFrontEnd:GetActiveScreen():OnCancel()
+    H.motor("inteiro")
+    net.GetChildProcessStatus, net.GetChildProcessError = status, erro
+end)
+
 T.test("envios nos mundos: a opção do próprio jogo", function()
     H.aba(2) H.aba(1)
     T.ok(H.mostra(H.linha("Envios nos meus mundos"), "15"), "devia começar em 15")
