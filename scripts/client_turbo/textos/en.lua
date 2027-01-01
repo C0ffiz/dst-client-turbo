@@ -21,7 +21,6 @@ return {
     rede = "Updates in my worlds",
     rede_dica = "How many times per second a world you open on this PC sends news to the players. 15 is the game's. More is smoother and uses more internet and processor. Applies the next time you open the world.",
     precisa_motor = "This needs the accelerated engine, a separate program that a mod cannot install.",
-    motor_texto = "The accelerated engine is a separate program that you download and install yourself. It is free and open source, not affiliated with Klei, and comes with no warranty: you use it at your own risk.\n\nThe instructions open in the browser.",
     medidor_dica = "Shows your ping next to the icon. In full, your FPS too.",
     pesa = "What weighs now",
     por_segundo = "%s ms/s",

@@ -21,7 +21,6 @@ return {
     rede = "Envios nos meus mundos",
     rede_dica = "Quantas vezes por segundo um mundo aberto neste PC manda novidades aos jogadores. 15 é o do jogo. Mais é mais liso e usa mais internet e processador. Vale na próxima vez que você abrir o mundo.",
     precisa_motor = "Isto precisa do motor acelerado, um programa à parte, que um mod não pode instalar.",
-    motor_texto = "O motor acelerado é um programa à parte, que você mesmo baixa e instala. Ele é gratuito e de código aberto, não tem ligação com a Klei e vem sem garantia: o uso é por sua conta.\n\nAs instruções abrem no navegador.",
     medidor_dica = "Mostra o seu ping ao lado do ícone. No completo, também o seu FPS.",
     pesa = "O que pesa agora",
     por_segundo = "%s ms/s",

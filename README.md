@@ -6,8 +6,15 @@ On the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3
 
 ## Install
 
-1. The mod: [subscribe on the Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867550758) and turn it on in Mods.
-2. The accelerated engine, optional, for the FPS limit and smooth animation. On Windows, with the game closed, run this in PowerShell:
+Two separate parts. One does not bring the other.
+
+### The mod
+
+[Subscribe on the Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3867550758) and turn it on in Mods. This alone gives you faster loading, faster response and the graphics options.
+
+### Accelerated engine
+
+Optional, for the FPS limit and smooth animation. On Windows, with the game closed, run this in PowerShell:
 
 ```powershell
 iwr -useb https://raw.githubusercontent.com/C0ffiz/dst-server-turbo/main/install.ps1 | iex

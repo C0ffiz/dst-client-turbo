@@ -5,7 +5,7 @@ local T, L = require("client_turbo/painel/textos"), require("client_turbo/textos
 local M = {}
 
 local LINHAS = 6 -- mods na lista do que pesa
-local GUIA = "https://github.com/C0ffiz/dst-client-turbo#install"
+local MOTOR = "https://github.com/C0ffiz/dst-client-turbo#accelerated-engine"
 
 -- Sem a tela inteira, uma lista curta: nome à esquerda, valor à direita.
 local ESQUERDA, DIREITA, LARGO = -232, 240, 460
@@ -74,7 +74,7 @@ function M.montar(tela)
         linha(T.tamanho, T.tamanho_dica, X.lista(T.tamanho_opcoes, 1), c.opcoes.tamanho, function(v) c.mudar("tamanho", v) end)
     end
     if motor == "nada" and PLATFORM == "WIN32_STEAM" then
-        tela:Botao(X.TOPO + 6 - n * 34, T.como_ativar, L.precisa_motor, function() tela:Ativar(L.motor_texto, GUIA) end, ESQUERDA, 300)
+        tela:Botao(X.TOPO + 6 - n * 34, T.motor_no_github, L.precisa_motor, function() tela:Ativar(T.motor_texto, MOTOR, T.motor) end, ESQUERDA, 330)
     end
 
     -- o que pesa

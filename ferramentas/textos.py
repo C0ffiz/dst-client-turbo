@@ -2,7 +2,7 @@
 %s e %d são trocados por números ou nomes: mantenha a quantidade e a ordem. Depois: python ferramentas/textos.py"""
 import pathlib
 CHAVES = ("titulo dica_icone comando nota limite limite_dica fps_jogo fps_monitor fps_vsync fps_livre fps_fora suave suave_dica suave_opcoes resposta resposta_dica carregar carregar_dica "
-          "rede rede_dica precisa_motor motor_texto medidor_dica pesa por_segundo entre nada_pesa travadas travadas_valor nenhuma ultimo nota_graficos").split()
+          "rede rede_dica precisa_motor medidor_dica pesa por_segundo entre nada_pesa travadas travadas_valor nenhuma ultimo nota_graficos").split()
 T = {
 "en": ("Client Optimizer", "Client Optimizer\nHold and drag to move it", "Opens the Client Optimizer.", "Only for you, on this PC, on any server.",
   "FPS limit", "How many frames per second the game may draw. More is smoother and works the PC harder.", "60 (the game's)", "Monitor (%d)", "Monitor (VSync)", "No limit",
@@ -10,7 +10,6 @@ T = {
   ("Automatic", "On", "Off"), "Faster response", "How much of the game's wait is cut, between your key press and your character moving. At 100% the animation starts at once. The speed of everything stays the same.", "Faster loading", "Remembers where the game's files are instead of asking every mod again, and loads in pieces, so the window does not hang. Applies from the next loading on.",
   "Updates in my worlds", "How many times per second a world you open on this PC sends news to the players. 15 is the game's. More is smoother and uses more internet and processor. Applies the next time you open the world.",
   "This needs the accelerated engine, a separate program that a mod cannot install.",
-  "The accelerated engine is a separate program that you download and install yourself. It is free and open source, not affiliated with Klei, and comes with no warranty: you use it at your own risk.\n\nThe instructions open in the browser.",
   "Shows your ping next to the icon. In full, your FPS too.", "What weighs now", "%s ms/s", "Join a world to measure.", "Nothing worth mentioning", "Freezes", "%d in %d min, up to %s s", "None", "Last loading", "Only for you, on any server. Turn off whatever gets in your way."),
 "pt": ("Otimizador do Cliente", "Otimizador do Cliente\nSegure e arraste para mudar de lugar", "Abre o Otimizador do Cliente.", "Só para você, neste PC, em qualquer servidor.",
   "Limite de FPS", "Quantos quadros por segundo o jogo pode desenhar. Mais é mais liso e exige mais do PC.", "60 (do jogo)", "Do monitor (%d)", "Monitor (VSync)", "Sem limite",
@@ -18,7 +17,6 @@ T = {
   ("Automática", "Ligada", "Desligada"), "Resposta mais rápida", "Quanto da espera do jogo é cortada, entre você apertar e o personagem se mexer. Em 100% a animação começa na hora. A velocidade de tudo continua igual.", "Carregar mais rápido", "Lembra onde estão os arquivos do jogo, em vez de perguntar de novo a cada mod, e carrega em pedaços, para a janela não travar. Vale a partir do próximo carregamento.",
   "Envios nos meus mundos", "Quantas vezes por segundo um mundo aberto neste PC manda novidades aos jogadores. 15 é o do jogo. Mais é mais liso e usa mais internet e processador. Vale na próxima vez que você abrir o mundo.",
   "Isto precisa do motor acelerado, um programa à parte, que um mod não pode instalar.",
-  "O motor acelerado é um programa à parte, que você mesmo baixa e instala. Ele é gratuito e de código aberto, não tem ligação com a Klei e vem sem garantia: o uso é por sua conta.\n\nAs instruções abrem no navegador.",
   "Mostra o seu ping ao lado do ícone. No completo, também o seu FPS.", "O que pesa agora", "%s ms/s", "Entre num mundo para medir.", "Nada que pese", "Travadas", "%d em %d min, até %s s", "Nenhuma", "Último carregamento", "Só para você, em qualquer servidor. Desligue o que atrapalhar."),
 "es": ("Optimizador del cliente", "Optimizador del cliente\nMantén pulsado y arrastra para moverlo", "Abre el Optimizador del cliente.", "Solo para ti, en este PC, en cualquier servidor.",
   "Límite de FPS", "Cuántos fotogramas por segundo puede dibujar el juego. Más es más fluido y exige más al PC.", "60 (del juego)", "Del monitor (%d)", "Monitor (VSync)", "Sin límite",
@@ -26,7 +24,6 @@ T = {
   ("Automática", "Activada", "Desactivada"), "Respuesta más rápida", "Cuánto se recorta de la espera del juego, entre que pulsas y tu personaje se mueve. Al 100% la animación empieza al instante. La velocidad de todo sigue igual.", "Cargar más rápido", "Recuerda dónde están los archivos del juego en vez de preguntar otra vez a cada mod, y carga por partes para que la ventana no se congele. Vale desde la próxima carga.",
   "Envíos en mis mundos", "Cuántas veces por segundo un mundo abierto en este PC envía novedades a los jugadores. 15 es lo del juego. Más es más fluido y usa más internet y procesador. Vale la próxima vez que abras el mundo.",
   "Esto necesita el motor acelerado, un programa aparte que un mod no puede instalar.",
-  "El motor acelerado es un programa aparte, que tú mismo descargas e instalas. Es gratuito y de código abierto, no tiene relación con Klei y no ofrece garantía: lo usas bajo tu responsabilidad.\n\nLas instrucciones se abren en el navegador.",
   "Muestra tu ping junto al icono. En completo, también tus FPS.", "Lo que pesa ahora", "%s ms/s", "Entra en un mundo para medir.", "Nada destacable", "Tirones", "%d en %d min, hasta %s s", "Ninguno", "Última carga", "Solo para ti, en cualquier servidor. Quita lo que te estorbe."),
 "fr": ("Optimiseur client", "Optimiseur client\nMaintenez et faites glisser pour le déplacer", "Ouvre l'Optimiseur client.", "Seulement pour vous, sur ce PC, sur tout serveur.",
   "Limite de FPS", "Combien d'images par seconde le jeu peut dessiner. Plus, c'est plus fluide et plus exigeant pour le PC.", "60 (du jeu)", "Écran (%d)", "Écran (VSync)", "Sans limite",
@@ -34,7 +31,6 @@ T = {
   ("Automatique", "Activée", "Désactivée"), "Réponse plus rapide", "Quelle part de l'attente du jeu est supprimée entre l'appui et le mouvement du personnage. À 100%, l'animation commence tout de suite. La vitesse de tout reste la même.", "Chargement rapide", "Se souvient de l'emplacement des fichiers au lieu de redemander à chaque mod, et charge par morceaux pour que la fenêtre ne se bloque pas. Vaut dès le prochain chargement.",
   "Envois dans mes mondes", "Combien de fois par seconde un monde ouvert sur ce PC envoie les nouvelles aux joueurs. 15 est la valeur du jeu. Plus, c'est plus fluide et plus gourmand en réseau et en processeur. Vaut à la prochaine ouverture du monde.",
   "Il faut le moteur accéléré, un programme à part qu'un mod ne peut pas installer.",
-  "Le moteur accéléré est un programme à part, que vous téléchargez et installez vous-même. Il est gratuit et open source, sans lien avec Klei, et sans garantie : vous l'utilisez à vos risques.\n\nLes instructions s'ouvrent dans le navigateur.",
   "Affiche votre ping à côté de l'icône. En complet, vos FPS aussi.", "Ce qui pèse en ce moment", "%s ms/s", "Entrez dans un monde pour mesurer.", "Rien de notable", "Blocages", "%d en %d min, jusqu'à %s s", "Aucun", "Dernier chargement", "Seulement pour vous, sur tout serveur. Retirez ce qui vous gêne."),
 "de": ("Client-Optimierer", "Client-Optimierer\nZum Verschieben halten und ziehen", "Öffnet den Client-Optimierer.", "Nur für dich, auf diesem PC, auf jedem Server.",
   "FPS-Limit", "Wie viele Bilder pro Sekunde das Spiel zeichnen darf. Mehr ist flüssiger und fordert den PC stärker.", "60 (vom Spiel)", "Monitor (%d)", "Monitor (VSync)", "Kein Limit",
@@ -42,7 +38,6 @@ T = {
   ("Automatisch", "An", "Aus"), "Schnellere Reaktion", "Wie viel der Wartezeit des Spiels zwischen Tastendruck und Bewegung der Figur wegfällt. Bei 100% beginnt die Animation sofort. Das Tempo bleibt überall gleich.", "Schneller laden", "Merkt sich, wo die Spieldateien liegen, statt jeden Mod erneut zu fragen, und lädt in Stücken, damit das Fenster nicht hängt. Gilt ab dem nächsten Laden.",
   "Updates in meinen Welten", "Wie oft pro Sekunde eine auf diesem PC geöffnete Welt den Spielern Neues schickt. 15 ist der Wert des Spiels. Mehr ist flüssiger und braucht mehr Internet und Prozessor. Gilt, wenn du die Welt das nächste Mal öffnest.",
   "Dafür braucht es die beschleunigte Engine, ein eigenes Programm, das ein Mod nicht installieren kann.",
-  "Die beschleunigte Engine ist ein eigenes Programm, das du selbst herunterlädst und installierst. Sie ist kostenlos und quelloffen, gehört nicht zu Klei und kommt ohne Garantie: Nutzung auf eigene Gefahr.\n\nDie Anleitung öffnet sich im Browser.",
   "Zeigt deinen Ping neben dem Symbol. Vollständig auch deine FPS.", "Was gerade bremst", "%s ms/s", "Tritt einer Welt bei, um zu messen.", "Nichts Nennenswertes", "Hänger", "%d in %d Min., bis %s s", "Keine", "Letztes Laden", "Nur für dich, auf jedem Server. Schalte aus, was dich stört."),
 "it": ("Ottimizzatore del client", "Ottimizzatore del client\nTieni premuto e trascina per spostarlo", "Apre l'Ottimizzatore del client.", "Solo per te, su questo PC, su qualsiasi server.",
   "Limite di FPS", "Quanti fotogrammi al secondo può disegnare il gioco. Di più è più fluido e impegna di più il PC.", "60 (del gioco)", "Del monitor (%d)", "Monitor (VSync)", "Senza limite",
@@ -50,7 +45,6 @@ T = {
   ("Automatica", "Attiva", "Disattiva"), "Risposta più rapida", "Quanta attesa del gioco viene tolta tra quando premi e quando il personaggio si muove. Al 100% l'animazione inizia subito. La velocità di tutto resta uguale.", "Caricamento rapido", "Ricorda dove sono i file del gioco invece di chiederlo di nuovo a ogni mod, e carica a pezzi, così la finestra non si blocca. Vale dal prossimo caricamento.",
   "Invii nei miei mondi", "Quante volte al secondo un mondo aperto su questo PC invia novità ai giocatori. 15 è il valore del gioco. Di più è più fluido e usa più internet e processore. Vale la prossima volta che apri il mondo.",
   "Serve il motore accelerato, un programma a parte che una mod non può installare.",
-  "Il motore accelerato è un programma a parte, che scarichi e installi tu. È gratuito e open source, non è legato a Klei ed è senza garanzia: lo usi a tuo rischio.\n\nLe istruzioni si aprono nel browser.",
   "Mostra il tuo ping accanto all'icona. In completo, anche i tuoi FPS.", "Cosa pesa adesso", "%s ms/s", "Entra in un mondo per misurare.", "Niente di rilevante", "Blocchi", "%d in %d min, fino a %s s", "Nessuno", "Ultimo caricamento", "Solo per te, su qualsiasi server. Togli quello che dà fastidio."),
 "pl": ("Optymalizator klienta", "Optymalizator klienta\nPrzytrzymaj i przeciągnij, aby przenieść", "Otwiera Optymalizator klienta.", "Tylko dla ciebie, na tym komputerze, na każdym serwerze.",
   "Limit FPS", "Ile klatek na sekundę może rysować gra. Więcej to płynniej i większe obciążenie komputera.", "60 (z gry)", "Monitor (%d)", "Monitor (VSync)", "Bez limitu",
@@ -58,7 +52,6 @@ T = {
   ("Automatycznie", "Wł.", "Wył."), "Szybsza reakcja", "Jaka część czekania gry znika między naciśnięciem a ruchem postaci. Przy 100% animacja zaczyna się od razu. Prędkość wszystkiego się nie zmienia.", "Szybsze wczytywanie", "Pamięta, gdzie są pliki gry, zamiast pytać od nowa każdy mod, i wczytuje po kawałku, żeby okno się nie zawieszało. Działa od następnego wczytywania.",
   "Wysyłanie w moich światach", "Ile razy na sekundę świat otwarty na tym komputerze wysyła graczom nowości. 15 to wartość gry. Więcej to płynniej, ale więcej internetu i procesora. Działa, gdy następnym razem otworzysz świat.",
   "Potrzebny jest przyspieszony silnik, osobny program, którego mod nie może zainstalować.",
-  "Przyspieszony silnik to osobny program, który pobierasz i instalujesz samodzielnie. Jest darmowy i ma otwarty kod, nie jest powiązany z Klei i nie ma gwarancji: używasz go na własne ryzyko.\n\nInstrukcja otworzy się w przeglądarce.",
   "Pokazuje twój ping obok ikony. W pełnym także FPS.", "Co teraz obciąża", "%s ms/s", "Wejdź do świata, aby zmierzyć.", "Nic istotnego", "Przycięcia", "%d w %d min, do %s s", "Brak", "Ostatnie wczytywanie", "Tylko dla ciebie, na każdym serwerze. Wyłącz to, co przeszkadza."),
 "ru": ("Оптимизатор клиента", "Оптимизатор клиента\nУдерживайте и тяните, чтобы переместить", "Открывает Оптимизатор клиента.", "Только для вас, на этом компьютере, на любом сервере.",
   "Предел FPS", "Сколько кадров в секунду может рисовать игра. Больше — плавнее, но и нагрузка на компьютер выше.", "60 (как в игре)", "Монитор (%d)", "Монитор (VSync)", "Без предела",
@@ -66,7 +59,6 @@ T = {
   ("Автоматически", "Вкл.", "Выкл."), "Быстрый отклик", "Какая часть ожидания игры убирается между нажатием и движением персонажа. При 100% анимация начинается сразу. Скорость всего остаётся прежней.", "Быстрая загрузка", "Помнит, где лежат файлы игры, вместо того чтобы снова спрашивать каждый мод, и загружает частями, чтобы окно не зависало. Действует со следующей загрузки.",
   "Отправка в моих мирах", "Сколько раз в секунду мир, открытый на этом компьютере, отправляет новости игрокам. 15 — как в игре. Больше — плавнее, но интернета и процессора нужно больше. Действует при следующем открытии мира.",
   "Для этого нужен ускоренный движок — отдельная программа, которую мод установить не может.",
-  "Ускоренный движок — отдельная программа, которую вы скачиваете и устанавливаете сами. Она бесплатна, с открытым кодом, не связана с Klei и без гарантий: вы используете её на свой риск.\n\nИнструкция откроется в браузере.",
   "Показывает ваш пинг рядом со значком. В полном виде — ещё и FPS.", "Что нагружает сейчас", "%s мс/с", "Войдите в мир, чтобы измерить.", "Ничего заметного", "Зависания", "%d за %d мин, до %s с", "Нет", "Последняя загрузка", "Только для вас, на любом сервере. Уберите то, что мешает."),
 "ko": ("클라이언트 최적화", "클라이언트 최적화\n누른 채 끌어서 옮기기", "클라이언트 최적화를 엽니다.", "이 PC에서 나에게만, 어느 서버에서나 적용됩니다.",
   "FPS 제한", "게임이 초당 그릴 수 있는 프레임 수. 많을수록 부드럽고 PC에 부담이 커집니다.", "60 (게임 기본)", "모니터 (%d)", "모니터 (VSync)", "제한 없음",
@@ -74,7 +66,6 @@ T = {
   ("자동", "켜짐", "꺼짐"), "더 빠른 반응", "누른 뒤 캐릭터가 움직일 때까지 게임이 기다리는 시간을 얼마나 줄일지 정합니다. 100%면 애니메이션이 바로 시작됩니다. 모든 것의 속도는 그대로입니다.", "빠른 로딩", "모드마다 다시 묻는 대신 게임 파일의 위치를 기억하고, 창이 멈추지 않도록 나누어 불러옵니다. 다음 로딩부터 적용됩니다.",
   "내 세계의 전송 횟수", "이 PC에서 연 세계가 플레이어에게 초당 몇 번 소식을 보내는지. 15가 게임 기본값입니다. 많을수록 부드럽고 인터넷과 CPU를 더 씁니다. 다음에 세계를 열 때 적용됩니다.",
   "가속 엔진이 필요합니다. 모드가 설치할 수 없는 별도의 프로그램입니다.",
-  "가속 엔진은 직접 내려받아 설치하는 별도의 프로그램입니다. 무료 오픈 소스이며 Klei와 관련이 없고 보증이 없습니다. 사용에 따른 책임은 본인에게 있습니다.\n\n설명은 브라우저에서 열립니다.",
   "아이콘 옆에 핑을 표시합니다. 전체에서는 FPS도 표시합니다.", "지금 무거운 것", "%s ms/초", "측정하려면 세계에 들어가세요.", "눈에 띄는 것 없음", "멈춤", "%d번 / %d분, 최대 %s초", "없음", "마지막 로딩", "나에게만, 어느 서버에서나 적용됩니다. 방해되는 것을 끄세요."),
 "zh": ("客户端优化器", "客户端优化器\n按住并拖动可移动位置", "打开客户端优化器。", "仅对你有效，在这台电脑上，适用于任何服务器。",
   "帧率上限", "游戏每秒可以绘制多少帧。越高越流畅，电脑负担也越大。", "60（游戏默认）", "显示器（%d）", "显示器（垂直同步）", "不限制",
@@ -82,7 +73,6 @@ T = {
   ("自动", "开启", "关闭"), "更快响应", "按下按键到角色开始动之间，游戏的等待缩短多少。100% 时动画立刻开始。一切的速度保持不变。", "更快加载", "记住游戏文件的位置，不再逐个询问模组，并分块加载，让窗口不会卡死。从下次加载起生效。",
   "我的世界更新次数", "在这台电脑上打开的世界每秒向玩家发送多少次更新。15 是游戏默认值。越高越流畅，占用网络和处理器也越多。下次打开世界时生效。",
   "这需要加速引擎，它是一个独立程序，模组无法安装。",
-  "加速引擎是一个独立程序，由你自己下载和安装。它免费且开源，与 Klei 无关，不提供任何担保，使用风险自负。\n\n说明会在浏览器中打开。",
   "在图标旁显示你的延迟。完整模式还会显示帧率。", "现在的负担", "%s 毫秒/秒", "进入世界后才能测量。", "没有明显负担", "卡顿", "%d 次 / %d 分钟，最长 %s 秒", "无", "上次加载", "仅对你有效，适用于任何服务器。关掉妨碍你的东西。"),
 "zht": ("客戶端最佳化", "客戶端最佳化\n按住並拖曳可移動位置", "開啟客戶端最佳化。", "僅對你有效，在這台電腦上，適用於任何伺服器。",
   "幀率上限", "遊戲每秒可以繪製多少幀。越高越流暢，電腦負擔也越大。", "60（遊戲預設）", "螢幕（%d）", "螢幕（垂直同步）", "不限制",
@@ -90,7 +80,6 @@ T = {
   ("自動", "開啟", "關閉"), "更快回應", "按下按鍵到角色開始動之間，遊戲的等待縮短多少。100% 時動畫立刻開始。一切的速度保持不變。", "更快載入", "記住遊戲檔案的位置，不再逐一詢問模組，並分塊載入，讓視窗不會卡死。從下次載入起生效。",
   "我的世界更新次數", "在這台電腦上開啟的世界每秒向玩家傳送多少次更新。15 是遊戲預設值。越高越流暢，占用網路和處理器也越多。下次開啟世界時生效。",
   "這需要加速引擎，它是一個獨立程式，模組無法安裝。",
-  "加速引擎是一個獨立程式，由你自己下載和安裝。它免費且開源，與 Klei 無關，不提供任何擔保，使用風險自負。\n\n說明會在瀏覽器中開啟。",
   "在圖示旁顯示你的延遲。完整模式還會顯示幀率。", "現在的負擔", "%s 毫秒/秒", "進入世界後才能測量。", "沒有明顯負擔", "卡頓", "%d 次 / %d 分鐘，最長 %s 秒", "無", "上次載入", "僅對你有效，適用於任何伺服器。關掉妨礙你的東西。"),
 }
 def q(s): return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'

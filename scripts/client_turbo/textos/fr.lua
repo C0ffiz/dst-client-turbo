@@ -21,7 +21,6 @@ return {
     rede = "Envois dans mes mondes",
     rede_dica = "Combien de fois par seconde un monde ouvert sur ce PC envoie les nouvelles aux joueurs. 15 est la valeur du jeu. Plus, c'est plus fluide et plus gourmand en réseau et en processeur. Vaut à la prochaine ouverture du monde.",
     precisa_motor = "Il faut le moteur accéléré, un programme à part qu'un mod ne peut pas installer.",
-    motor_texto = "Le moteur accéléré est un programme à part, que vous téléchargez et installez vous-même. Il est gratuit et open source, sans lien avec Klei, et sans garantie : vous l'utilisez à vos risques.\n\nLes instructions s'ouvrent dans le navigateur.",
     medidor_dica = "Affiche votre ping à côté de l'icône. En complet, vos FPS aussi.",
     pesa = "Ce qui pèse en ce moment",
     por_segundo = "%s ms/s",
