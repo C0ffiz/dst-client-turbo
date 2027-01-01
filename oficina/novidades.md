@@ -2,6 +2,10 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.0.3
+
+Updates now reach you sooner. The game does not keep track of new versions of this mod, and until now they only came when Steam noticed them by itself. When the main menu opens, the mod now asks Steam about its own new version. It takes effect the next time the mods load.
+
 ## 1.0.2
 
 Fixed a crash when your character came back to life with Faster response turned on. If that part ever fails again, it turns itself off and the game goes on.
