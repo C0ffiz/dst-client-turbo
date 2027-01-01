@@ -10,7 +10,7 @@ args = [a for a in sys.argv[1:] if a != "--conferir"]
 conferir = "--conferir" in sys.argv
 origem = pathlib.Path(args[0] if args else AQUI.parent / "servidor-dst" / "otimizador-servidor") / "scripts" / "painel_servidor"
 destino = AQUI / "scripts" / "client_turbo" / "painel"
-nomes = ["tela.lua", "icone.lua", "graficos.lua", "mods.lua", "reconectar.lua", "proteger.lua", "textos.lua"] + sorted("textos/" + p.name for p in (origem / "textos").glob("*.lua"))
+nomes = ["tela.lua", "icone.lua", "graficos.lua", "mods.lua", "reconectar.lua", "proteger.lua", "soltar.lua", "textos.lua"] + sorted("textos/" + p.name for p in (origem / "textos").glob("*.lua"))
 velhos = {p.relative_to(destino).as_posix() for p in destino.rglob("*.lua")} if destino.exists() else set()
 diferentes = sorted(velhos - set(nomes))
 for nome in nomes:

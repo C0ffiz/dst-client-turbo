@@ -99,6 +99,8 @@ AddClassPostConstruct("widgets/controls", function(controles)
     seguro(menu.entrar, controles)
     seguro(resposta.entrar, controles.owner)
 end)
+-- o personagem não fica preso pegando o que já sumiu, em qualquer servidor que junte itens
+AddStategraphPostInit("wilson_client", function(sg) seguro(G.require("client_turbo/painel/soltar"), sg) end)
 local versao = G.require("client_turbo/versao")
 AddClassPostConstruct("screens/redux/multiplayermainscreen", function(tela)
     seguro(menu.no_menu, tela)

@@ -2,6 +2,12 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.0.4
+
+When what you went to pick up is gone (another player took it, or the server merged it into a pile), your character is let go right away, instead of being stuck in the pose for 2 seconds. It works on any server.
+
+Day, dusk and night brightness now go in steps of 10%, and start at 1% and 5%.
+
 ## 1.0.3
 
 Updates now reach you sooner. The game does not keep track of new versions of this mod, and until now they only came when Steam noticed them by itself. When the main menu opens, the mod now asks Steam about its own new version. It takes effect the next time the mods load.
