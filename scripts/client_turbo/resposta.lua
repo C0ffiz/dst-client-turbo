@@ -13,16 +13,29 @@ local PARADOS = { run_pre = 2, pickup = 2, atk_pre = 2, chop_pre = 3, pickaxe_pr
 -- são. Nestas quem decide é o relógio, ou, ao começar a correr, tanto faz: a velocidade é a mesma.
 local NO_SERVIDOR = { run_start = true, doshortaction = true, attack = true }
 
-local function mudou_estado(inst, dados)
+local function pular_parados(inst, dados)
     local quanto = R.quanto()
     if quanto <= 0 or TheWorld.ismastersim and not NO_SERVIDOR[dados ~= nil and dados.statename or ""] then return end
     local a = inst.AnimState
-    if a:GetCurrentAnimationFrame() > 0 then return end
+    -- nil: nenhuma animação na tela. Acontece ao reviver, quando o jogo pede a pose parada com o corpo ainda de fantasma.
+    local quadro = a:GetCurrentAnimationFrame()
+    if quadro == nil or quadro > 0 then return end
     for nome, quadros in pairs(PARADOS) do
         if a:IsCurrentAnimation(nome) then
             if quanto >= 100 then a:SetFrame(quadros) else a:SetTime(quadros * FRAMES * quanto / 100) end
             return
         end
+    end
+end
+
+-- O jogo chama isto no meio da troca de estado: um erro aqui derrubaria a partida. Errou uma vez, não tenta mais.
+local parou = false
+local function mudou_estado(inst, dados)
+    if parou then return end
+    local ok, erro = pcall(pular_parados, inst, dados)
+    if not ok then
+        parou = true
+        print("[Turbo] ERRO na resposta: " .. tostring(erro))
     end
 end
 

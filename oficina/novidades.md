@@ -2,6 +2,10 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.0.2
+
+Fixed a crash when your character came back to life with Faster response turned on. If that part ever fails again, it turns itself off and the game goes on.
+
 ## 1.0.1
 
 On My PC, the button for the accelerated engine now says where it leads: the engine's page on GitHub. The engine and this mod are two separate parts.

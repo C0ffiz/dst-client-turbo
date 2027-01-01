@@ -225,6 +225,10 @@ T.test("resposta mais rápida: o comando vale no mesmo quadro, e a animação co
     TheWorld.ismastersim = false
     T.eq(comecar("run_pre", "run_start"), 2) T.eq(comecar("chop_pre", "chop_start"), 3) T.eq(comecar("idle_loop", "idle"), 0)
     T.eq(comecar("run_pre", "run_start", 1), 1, "já tinha começado")
+    local perguntar = p.AnimState.GetCurrentAnimationFrame
+    p.AnimState.GetCurrentAnimationFrame = function() return nil end -- o motor, sem animação na tela: ao reviver
+    T.eq(comecar("run_pre", "idle"), 0, "ao reviver")
+    p.AnimState.GetCurrentAnimationFrame = perguntar
     TheWorld.ismastersim = true -- este PC é o servidor: só o que não muda o jogo
     T.eq(comecar("pickup", "doshortaction"), 2) T.eq(comecar("atk_pre", "attack"), 2)
     for _, x in ipairs({ { "chop_pre", "chop_start" }, { "pickaxe_pre", "mine_start" }, { "eat_pre", "eat" }, { "atk_pre", "gnaw" } }) do T.eq(comecar(x[1], x[2]), 0, x[2]) end
@@ -259,6 +263,13 @@ T.test("resposta mais rápida: o comando vale no mesmo quadro, e a animação co
     -- 50%: metade dos quadros parados, e metade da espera do próximo ciclo (17 ms)
     TheWorld.ismastersim = false
     T.eq(comecar("run_pre", "run_start"), 1) T.eq(comecar("chop_pre", "chop_start"), 1.5)
+    local certo = p.AnimState.SetTime
+    p.AnimState.SetTime = function() error("qualquer coisa") end
+    comecar("run_pre", "run_start") -- um erro nosso não pode subir para o jogo
+    p.AnimState.SetTime = certo
+    local dito = table.remove(T.log) -- este erro é de propósito: a conferência do fim só procura os outros
+    T.ok(dito:find("ERRO na resposta", 1, true) and dito:find("qualquer coisa", 1, true), "não escreveu no registro: " .. tostring(dito))
+    T.eq(comecar("run_pre", "run_start"), 0, "depois de um erro, fica como no jogo")
     TheWorld.ismastersim = mestre
     valor = {} T.eq(q(), "4 4", "soltou, 10 ms") T.eq(q(), "5 5", "20 ms") T.eq(q(), "5 5")
     pc.ocupado = true valor[CONTROL_MOVE_UP] = 1 for _ = 1, 9 do q() end
